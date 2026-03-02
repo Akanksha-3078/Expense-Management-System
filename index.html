@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1><i>Expense Manager</i></h1>
+            <p class="subtitle"><strong>Financial discipline begins with knowing where your money goes</strong> </p>
+        </header>
+
+        <div class="dashboard">
+            <div class="stats-container">
+                <div class="stat-card balance-card">
+                    <h3>Available Balance</h3>
+                    <p class="stat-value" id="balanceDisplay">₹5,000.00</p>
+                </div>
+                <div class="stat-card expense-card">
+                    <h3>Total Expenditure</h3>
+                    <p class="stat-value" id="expenditureDisplay">₹0.00</p>
+                </div>
+            </div>
+
+            <div class="form-container">
+                <h2>Add New Expense</h2>
+                <form id="expenseForm">
+                    <div class="form-group">
+                        <label for="expenseAmount">Amount (₹)</label>
+                        <input 
+                            type="number" 
+                            id="expenseAmount" 
+                            placeholder="Enter amount" 
+                            step="0.01"
+                            min="0"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="expenseCategory">Category</label>
+                        <select id="expenseCategory" required>
+                            <option value="">Select a category</option>
+                            <option value="food">🍔 Food</option>
+                            <option value="transport">🚗 Transport</option>
+                            <option value="medicine">💊 Medicine</option>
+                            <option value="shopping">🛍️ Shopping</option>
+                            <option value="grocery">🛒 Grocery</option>
+                            <option value="entertainment">🎬 Entertainment</option>
+                            <option value="utilities">💡 Utilities</option>
+                            <option value="miscellaneous">📦 Miscellaneous</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="expenseDescription">Description</label>
+                        <input 
+                            type="text" 
+                            id="expenseDescription" 
+                            placeholder="Enter expense description"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="expenseDate">Date</label>
+                        <input 
+                            type="date" 
+                            id="expenseDate" 
+                            required
+                        >
+                    </div>
+
+                    <button type="submit" class="btn-primary">Add Expense</button>
+                </form>
+            </div>
+
+            <div class="transactions-container">
+                <h2>Recent Transactions</h2>
+                <div class="filters">
+                    <select id="filterCategory">
+                        <option value="">All Categories</option>
+                        <option value="food">🍔 Food</option>
+                        <option value="transport">🚗 Transport</option>
+                        <option value="medicine">💊 Medicine</option>
+                        <option value="shopping">🛍️ Shopping</option>
+                        <option value="grocery">🛒 Grocery</option>
+                        <option value="entertainment">🎬 Entertainment</option>
+                        <option value="utilities">💡 Utilities</option>
+                        <option value="miscellaneous">📦 Miscellaneous</option>
+                    </select>
+                </div>
+                <div class="transactions-list" id="transactionsList">
+                    <p class="empty-message">No transactions yet. Add your first expense!</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for editing -->
+    <div class="modal" id="editModal">
+        <div class="modal-content">
+            <span class="close-btn" id="closeModal">&times;</span>
+            <h2>Edit Expense</h2>
+            <form id="editForm">
+                <div class="form-group">
+                    <label for="editAmount">Amount ($)</label>
+                    <input 
+                        type="number" 
+                        id="editAmount" 
+                        step="0.01"
+                        min="0"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="editCategory">Category</label>
+                    <select id="editCategory" required>
+                        <option value="">Select a category</option>
+                        <option value="food">🍔 Food</option>
+                        <option value="transport">🚗 Transport</option>
+                        <option value="medicine">💊 Medicine</option>
+                        <option value="shopping">🛍️ Shopping</option>
+                        <option value="grocery">🛒 Grocery</option>
+                        <option value="entertainment">🎬 Entertainment</option>
+                        <option value="utilities">💡 Utilities</option>
+                        <option value="miscellaneous">📦 Miscellaneous</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="editDescription">Description</label>
+                    <input 
+                        type="text" 
+                        id="editDescription" 
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="editDate">Date</label>
+                    <input 
+                        type="date" 
+                        id="editDate" 
+                        required
+                    >
+                </div>
+
+                <button type="submit" class="btn-primary">Update Expense</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="./dist/app.js" type="module"></script>
+</body>
+</html>
